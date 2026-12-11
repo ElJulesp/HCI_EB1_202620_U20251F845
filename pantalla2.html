@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReparaFácil IA — Asesoría por Voz y Chatbot de Talleres</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="pantalla2">
+
+  <!-- ENCABEZADO SUPERIOR CONSISTENTE CON PANTALLA 1 -->
+  <header class="top-header">
+    <a href="index.html" class="brand-area" aria-label="Volver a Pantalla 1">
+      <img src="assets/icons/logo.svg" alt="Logo ReparaFácil IA" class="brand-logo" />
+      <div class="brand-text">
+        <h1>ReparaFácil IA</h1>
+        <span>Asesoría inteligente y seguridad de objetos</span>
+      </div>
+    </a>
+
+    <!-- Navegación consistente de retorno a Pantalla 1 -->
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html" class="nav-link">
+        <span>1. Talleres y Mapa</span>
+      </a>
+      <a href="pantalla2.html" class="nav-link active">
+        <span>2. Asesoría IA y Chat</span>
+      </a>
+    </nav>
+
+    <!-- Íconos de cabecera estándar consistentes con Pantalla 1 -->
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btnNotifyP2" title="Notificaciones de reparación" aria-label="Notificaciones">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="badge-dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenedor de Notificaciones Temporales -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- CONTENIDO CENTRAL DE PANTALLA 2 -->
+  <main class="p2-main">
+    <section class="p2-hero">
+      <span class="ai-badge-label">Simulación IA · Centro de Ayuda</span>
+      <h2>Asesoría sencilla sobre tus repuestos, privacidad y talleres</h2>
+      <p>
+        Usa los dos íconos naranjas ubicados en la <strong>esquina inferior derecha</strong> de la pantalla para desplegar al instante la asesoría por voz o el chatbot de talleres.
+      </p>
+    </section>
+
+    <div class="p2-cards-grid">
+      <article class="feature-intro-card">
+        <div>
+          <h3>🎙️ Asesoría por Voz IA (Simulación IA)</h3>
+          <p>
+            Escucha recomendaciones claras sobre el estado de tus repuestos y conoce cómo protegemos la privacidad de tus dispositivos mientras están en reparación.
+          </p>
+          <ul class="privacy-checklist">
+            <li>✅ Modo mantenimiento sin acceso a tus fotos o claves</li>
+            <li>✅ Sellado de seguridad en piezas internas</li>
+            <li>✅ Botón visible para detener el audio y cerrar el panel</li>
+          </ul>
+        </div>
+        <button type="button" id="btnCardVoice" class="btn-primary-cta">
+          Abrir Asesoría por Voz IA
+        </button>
+      </article>
+
+      <article class="feature-intro-card">
+        <div>
+          <h3>💬 Chatbot de Talleres (Simulación IA)</h3>
+          <p>
+            Escribe cualquier pregunta sobre horarios, garantías, tiempos estimados de arreglo o qué taller conviene más según el daño de tu objeto.
+          </p>
+          <ul class="privacy-checklist">
+            <li>✅ Respuestas inmediatas y fáciles de entender</li>
+            <li>✅ Explicación transparente de costos y repuestos</li>
+            <li>✅ Recomendación directa según tu sede más cercana</li>
+          </ul>
+        </div>
+        <button type="button" id="btnCardChat" class="btn-primary-cta">
+          Abrir Chatbot de Talleres
+        </button>
+      </article>
+    </div>
+  </main>
+
+  <!-- CONTENEDOR FLOTANTE: ASESORÍA POR VOZ IA (Se abre al presionar su ícono inferior derecho) -->
+  <section id="voiceFloatingPanel" class="voice-floating-panel" aria-label="Asesoría por Voz IA">
+    <div class="panel-header-blue">
+      <div class="panel-title-group">
+        <span class="ai-badge-label" style="width:fit-content;">Simulación IA · Voz</span>
+        <h3>Asesoría Inteligente por Voz</h3>
+      </div>
+      <!-- Control y salida muy visible para detener el audio y cerrar inmediatamente -->
+      <button type="button" id="btnStopAndCloseVoice" class="btn-exit-voice" title="Detener audio y cerrar panel">
+        ✕ Detener y Salir
+      </button>
+    </div>
+
+    <div class="voice-body">
+      <div class="voice-visualizer">
+        <div class="sound-waves" id="voiceWaves">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+        <strong id="voiceStatusLabel" style="font-size:0.84rem; color:#1E3A8A;">
+          Asistente listo para hablar
+        </strong>
+      </div>
+
+      <div class="voice-transcript" id="voiceTranscript">
+        Hola, soy tu guía de voz. Elige un tema abajo para escuchar cómo cuidamos tu objeto y su privacidad en el taller.
+      </div>
+
+      <div class="voice-prompts">
+        <button type="button" class="voice-prompt-btn" data-topic="privacidad">
+          🔒 ¿Cómo protegen mi privacidad y datos durante el arreglo?
+        </button>
+        <button type="button" class="voice-prompt-btn" data-topic="repuestos">
+          🔧 ¿Cómo sé si usarán repuestos originales y seguros?
+        </button>
+        <button type="button" class="voice-prompt-btn" data-topic="diagnostico">
+          📋 ¿Qué revisan primero cuando entrego mi objeto?
+        </button>
+      </div>
+
+      <div class="voice-controls-row">
+        <button type="button" id="btnPauseAudioOnly" class="btn-reset-filter" style="flex:1;">
+          ⏹️ Parar audio actual
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENEDOR FLOTANTE: CHATBOT DE IA (Se abre al presionar su ícono inferior derecho) -->
+  <section id="chatbotFloatingPanel" class="chatbot-floating-panel" aria-label="Chatbot de Talleres IA">
+    <div class="panel-header-blue">
+      <div class="panel-title-group">
+        <span class="ai-badge-label" style="width:fit-content;">Simulación IA · Chat</span>
+        <h3>Asistente de Talleres</h3>
+      </div>
+      <button type="button" id="btnCloseChatbot" class="btn-exit-voice" title="Cerrar chat">
+        ✕ Cerrar
+      </button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-bubble bot">
+        ¡Hola! Soy el asistente virtual de <strong>ReparaFácil IA</strong>. Pregúntame sobre talleres cercanos, tiempos de entrega, garantías o repuestos disponibles.
+      </div>
+    </div>
+
+    <div class="chat-quick-chips">
+      <button type="button" class="quick-chip" data-msg="¿Qué taller me conviene para cambiar una pantalla?">Pantalla rota</button>
+      <button type="button" class="quick-chip" data-msg="¿Cuánto tarda un cambio de batería?">Tiempo batería</button>
+      <button type="button" class="quick-chip" data-msg="¿Qué garantía tienen las reparaciones?">Garantía</button>
+    </div>
+
+    <form id="chatInputForm" class="chat-input-form">
+      <input
+        type="text"
+        id="chatTextInput"
+        placeholder="Escribe tu consulta aquí..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="chat-send-btn">Enviar</button>
+    </form>
+  </section>
+
+  <!-- ÍCONOS PEQUEÑOS EN LA PARTE INFERIOR DERECHA (Asesoría por Voz IA y Chatbot IA) -->
+  <div class="bottom-right-ia-dock" aria-label="Accesos rápidos de asistencia IA">
+    <button
+      type="button"
+      id="btnOpenVoice"
+      class="mini-ia-icon-btn"
+      data-label="Asesoría por Voz IA"
+      aria-label="Asesoría por Voz IA"
+      aria-controls="voiceFloatingPanel"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23"/>
+        <line x1="8" y1="23" x2="16" y2="23"/>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="btnOpenChatbot"
+      class="mini-ia-icon-btn"
+      data-label="Chatbot IA"
+      aria-label="Chatbot IA"
+      aria-controls="chatbotFloatingPanel"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

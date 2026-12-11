@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReparaFácil IA — Localización de Talleres y Repuestos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="pantalla1">
+
+  <!-- ENCABEZADO SUPERIOR (30% Azul extendido de izquierda a derecha) -->
+  <header class="top-header">
+    <a href="index.html" class="brand-area" aria-label="Inicio ReparaFácil IA">
+      <img src="assets/icons/logo.svg" alt="Logo ReparaFácil IA" class="brand-logo" />
+      <div class="brand-text">
+        <h1>ReparaFácil IA</h1>
+        <span>Talleres cercanos y gestión de repuestos</span>
+      </div>
+    </a>
+
+    <!-- Navegación consistente entre Pantalla 1 y Pantalla 2 -->
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html" class="nav-link active">
+        <span>1. Talleres y Mapa</span>
+      </a>
+      <a href="pantalla2.html" class="nav-link">
+        <span>2. Asesoría IA y Chat</span>
+      </a>
+    </nav>
+
+    <!-- Tres íconos alineados: Notificaciones, Perfil de usuario y Configuración -->
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btnNotify" title="Ver alerta de objeto afectado" aria-label="Notificaciones">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="badge-dot"></span>
+      </button>
+
+      <button type="button" class="icon-btn" id="btnProfile" title="Perfil de usuario" aria-label="Perfil de usuario">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="btnSettings" title="Configuración" aria-label="Configuración">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Popover informativo para Perfil / Configuración -->
+  <div id="headerPopover" class="header-popover" role="dialog" aria-live="polite"></div>
+
+  <!-- Contenedor de Notificaciones Temporales (Toast) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- CONTENIDO PRINCIPAL PANTALLA 1: FILTRADO A LA IZQUIERDA + RESULTADOS DEBAJO -->
+  <main class="p1-vertical-flow">
+
+    <!-- 1. BARRA DE FILTRADO POSICIONADA A LA IZQUIERDA -->
+    <section class="filter-left-block" aria-label="Filtros de objetos y repuestos">
+      <div class="filter-card">
+        <div class="filter-header">
+          <h2>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.4">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            Filtrar por Objeto o Repuesto
+          </h2>
+          <p>Selecciona al menos un aspecto del objeto que deseas reparar para calcular la afinidad con cada sede.</p>
+        </div>
+
+        <div class="filter-controls-grid">
+          <div class="search-box">
+            <label for="searchWorkshopInput">Nombre de sede o zona (opcional)</label>
+            <input
+              type="text"
+              id="searchWorkshopInput"
+              class="search-input"
+              placeholder="Ej. Centro, Norte, Express..."
+            />
+          </div>
+
+          <div>
+            <span class="aspect-group-label">Aspectos del objeto / repuesto:</span>
+            <div class="aspects-list" id="aspectsList">
+              <label class="aspect-option">
+                <input type="checkbox" name="aspect" value="pantalla" />
+                <span>Pantalla o cristal roto</span>
+              </label>
+              <label class="aspect-option">
+                <input type="checkbox" name="aspect" value="bateria" />
+                <span>Batería y carga eléctrica</span>
+              </label>
+              <label class="aspect-option">
+                <input type="checkbox" name="aspect" value="motor" />
+                <span>Motor y piezas mecánicas</span>
+              </label>
+              <label class="aspect-option">
+                <input type="checkbox" name="aspect" value="placa" />
+                <span>Placa electrónica y sensores</span>
+              </label>
+              <label class="aspect-option">
+                <input type="checkbox" name="aspect" value="carcasa" />
+                <span>Carcasa, bisagras y soporte</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prevención de errores: Mensaje claro cuando no se ha elegido aspecto -->
+        <div id="filterErrorBanner" class="error-banner" role="alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span>Por favor, marca al menos un aspecto del objeto antes de buscar talleres.</span>
+        </div>
+
+        <!-- Controles principales (10% Naranja) y Recuperación de errores -->
+        <div class="filter-actions-row">
+          <button type="button" id="btnApplyFilter" class="btn-primary-cta">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Buscar Talleres Afines
+          </button>
+
+          <button type="button" id="btnResetFilter" class="btn-reset-filter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            Rehacer selección
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RESULTADOS DE TALLERES Y AFINIDADES DEBAJO DE LA BARRA DE FILTRADO -->
+    <section class="results-below-section" aria-label="Talleres disponibles">
+      <div class="results-topbar">
+        <div>
+          <h2>Talleres disponibles y afinidad con tu objeto</h2>
+          <p id="resultsSubtitle">Mostrando todas las sedes disponibles. Filtra arriba a la izquierda para calcular la afinidad exacta.</p>
+        </div>
+        <span class="status-pill" id="resultsCountBadge">4 sedes activas</span>
+      </div>
+
+      <div class="workshops-grid" id="workshopsGrid">
+        <!-- Renderizado dinámico mediante js/app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ESQUINA INFERIOR IZQUIERDA: Interruptor Minimapa + Guía IA -->
+  <div class="bottom-left-dock">
+    <div id="minimapAiStack" class="minimap-ai-stack" aria-live="polite">
+      <!-- Guía IA (Simulación IA) -->
+      <div class="ai-guide-card">
+        <span class="ai-badge-label">✨ Simulación IA · Guía de Ubicación</span>
+        <p id="aiMapGuideText">
+          Estás en el punto azul central. Haz clic en cualquiera de los pines naranjas del mapa para ver qué tan cerca queda cada sede y qué repuestos tiene listos.
+        </p>
+      </div>
+
+      <!-- Minimapa Interactivo -->
+      <div class="minimap-card">
+        <div class="minimap-header">
+          <span>Minimapa de Sedes Cercanas</span>
+          <span style="font-size:0.75rem; opacity:0.85;">Vista rápida</span>
+        </div>
+        <div class="minimap-canvas" id="minimapCanvas">
+          <div class="map-road-h"></div>
+          <div class="map-road-v"></div>
+          <div class="user-pin" title="Tu ubicación actual"></div>
+          <!-- Pines generados dinámicamente -->
+        </div>
+        <div class="minimap-legend">
+          <strong>Punto azul:</strong> Tu ubicación · <strong>Pines naranjas:</strong> Talleres
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="btnToggleMinimap" class="minimap-toggle-btn" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.3">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+        <line x1="8" y1="2" x2="8" y2="18"/>
+        <line x1="16" y1="6" x2="16" y2="22"/>
+      </svg>
+      <span id="minimapBtnLabel">Activar Minimapa y Guía IA</span>
+    </button>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
